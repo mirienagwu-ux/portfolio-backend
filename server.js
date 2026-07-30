@@ -15,6 +15,7 @@ const referenceRoutes = require('./routes/reference.routes');
 const projectRoutes = require('./routes/project.routes');
 const serviceRoutes = require('./routes/service.routes');
 const userRoutes = require('./routes/user.routes');
+const authRoutes = require('./routes/auth.routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -38,6 +39,7 @@ app.use('/api/references', referenceRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/services', serviceRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/auth', authRoutes);
 
 // Catch unmatched routes and forward a 404 to the error handler
 app.use((req, res, next) => {
